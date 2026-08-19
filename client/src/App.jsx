@@ -1,4 +1,4 @@
-import { generateProduct } from "./services/api";
+import { generateProduct, getProducts, deleteProduct } from "./services/api";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -182,8 +182,7 @@ function App() {
 
   const loadHistory = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/products");
-      const data = await response.json();
+      const data = await getProducts();
 
       if (data.success) {
         setHistory(data.products || []);
@@ -222,11 +221,7 @@ function App() {
 
   const deleteHistoryProduct = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/products/${id}`, {
-        method: "DELETE",
-      });
-
-      const data = await response.json();
+      const data = await deleteProduct(id);
 
       if (!data.success) {
         throw new Error(data.message || "Failed to delete product");
